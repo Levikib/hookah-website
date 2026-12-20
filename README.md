@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Smokers Vine
 
-## Getting Started
+Animated website for **Smokers Vine**, a Nairobi hookah service: event bookings, flavours and hookah rentals, with an admin dashboard behind it.
 
-First, run the development server:
+Live: https://hookah-website-two.vercel.app
+
+## Features
+
+- Immersive landing page with video, 3D and scroll-driven animation
+- Flavour catalogue, rentals and event services, with a cart and booking flow
+- Leads captured in the database and handed over to WhatsApp
+- Admin dashboard for bookings, orders, deliveries, inventory, staff and analytics
+
+## Tech stack
+
+Next.js 16, React 19, TypeScript, Three.js / React Three Fiber, Spline, GSAP, Framer Motion, Zustand, Supabase, Resend
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create `.env.local` with:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Purpose |
+|----------|---------|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase public key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-only Supabase key |
+| `ADMIN_PASSWORD` | Admin sign-in password |
+| `ADMIN_SECRET` | Long random value for the admin session |
+| `RESEND_API_KEY` | Email sending |
+| `NEXT_PUBLIC_APP_URL` | Public site URL |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Database setup is in `supabase/`: run `schema.sql` first, then `migration_staff.sql` and the seed files.
